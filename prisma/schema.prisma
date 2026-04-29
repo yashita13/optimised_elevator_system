@@ -1,0 +1,36 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Resident {
+  id        String   @id @default(cuid())
+  floor     Int
+  unit      Int
+  name      String
+  qrPasses  QRPass[]
+  createdAt DateTime @default(now())
+}
+
+model QRPass {
+  id          String   @id @default(cuid())
+  residentId  String
+  resident    Resident @relation(fields: [residentId], references: [id])
+  targetFloor Int
+  liftId      String?
+  expiresAt   DateTime
+  used        Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model SimulationLog {
+  id            String   @id @default(cuid())
+  timestamp     DateTime @default(now())
+  event         String
+  details       String
+  waitEfficiency Float
+  energySaved   Float
+}
