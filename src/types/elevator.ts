@@ -1,33 +1,43 @@
 export type LiftType = 'EXPRESS' | 'LOCAL';
 export type LiftTechnology = 'DOUBLE_DECK' | 'TWIN';
-export type LiftStatus = 'IDLE' | 'MOVING' | 'DOORS_OPEN' | 'MAINTENANCE' | 'AMBULANCE';
+export type LiftStatus = 'IDLE' | 'MOVING' | 'DOORS_OPEN' | 'MAINTENANCE' | 'AMBULANCE' | 'FREIGHT';
 
 export interface Cabin {
   id: string;
-  name: string; // e.g., "A1", "A2"
+  name: string;
   currentFloor: number;
   targetFloors: number[];
   direction: 'UP' | 'DOWN' | 'STATIONARY';
-  weight: number; // Percentage 0-100
+  weight: number;
   status: LiftStatus;
-  capacity: number; // max weight
-  isUpper: boolean; // For TWIN and Double-Deck
+  capacity: number;
+  isUpper: boolean;
 }
 
 export interface Shaft {
   id: string;
-  name: string; // A, B, C, D, E, F
+  name: string;
   type: LiftType;
   technology: LiftTechnology;
   cabins: Cabin[];
-  zones: number[]; // floors it can serve
+  zones: number[];
   isFrozen: boolean;
+}
+
+export interface SystemEvent {
+  id: string;
+  timestamp: number;
+  type: 'DISPATCH' | 'REROUTE' | 'SAFETY' | 'MODE_CHANGE';
+  message: string;
 }
 
 export interface SimulationState {
   floors: number;
   shafts: Shaft[];
   systemMode: 'NORMAL' | 'TIMETABLE' | 'AMBULANCE' | 'FREIGHT';
+  occupancy: number;
+  events: SystemEvent[];
+  previousTrips: UserRequest[];
   metrics: {
     avgWaitTime: number;
     avgTravelTime: number;
